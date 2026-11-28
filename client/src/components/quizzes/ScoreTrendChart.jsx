@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import Card, { CardHeader } from '../ui/Card.jsx';
-import Badge from '../ui/Badge.jsx';
 
 /**
  * High-utility, zero-vibecode SVG Score Over Time visualizer.

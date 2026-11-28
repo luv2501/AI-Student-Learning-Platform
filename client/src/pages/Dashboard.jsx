@@ -13,7 +13,6 @@ import {
   FileText,
   Layers,
   AlertTriangle,
-  Target,
   Sparkles,
   Flame,
   Timer,

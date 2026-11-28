@@ -225,6 +225,17 @@ When making non-trivial architectural, structural, or dependency decisions, docu
 - **Alternatives Considered**: Retaining obsolete `Navbar.jsx` alongside `Sidebar.jsx` (rejected because dead code creates confusion for open-source contributors and interview code walkthroughs).
 - **Impact**: Clean, hardened repository; `npm run build:client` passes in 429ms with 0 errors; 100% pass rate across all 9 server test suites (353/353 assertions passing).
 
+### [2026-11-29] - Pre-Deployment Production Readiness Audit & Cleanup
+- **Context**: Preparing `client/` (Vercel) and `server/` (Render) for decoupled cloud deployment required dead-code purging, normalized API/SSE base URL handling, multi-origin CORS with SSE header exposure and reverse-proxy trust, ephemeral disk upload directory creation, and SPA routing rewrites.
+- **Decision**:
+  - Removed orphan re-export files (`server/models/AskHistory.js`, `server/models/CardReview.js`, `server/models/QuizAttempt.js`, `client/src/components/tasks/constants.js`), unused imports/variables across 11 client files and `pdfService.js`, and dead UI exports (`ProgressRing`, `SkeletonText`, `SkeletonCards`, `TOKEN_KEY`).
+  - Normalized `API_BASE_URL` in `client/src/lib/api.js` and shared it with `useAiStream.js` so `import.meta.env.VITE_API_URL` works cleanly with or without a trailing `/api` suffix and falls back to `/api` in Vite dev proxy mode.
+  - Hardened `server/src/app.js` with `app.set('trust proxy', 1)` and dynamic CORS supporting comma-separated `process.env.CLIENT_URL` origins alongside `http://localhost:5173`, `credentials: true`, and `exposedHeaders: ['Content-Type', 'Cache-Control']`.
+  - Exported `ensureUploadDir()` in `server/src/config/upload.js`, called on server startup in `server/src/server.js`, at module load, and inside Multer `destination` to guarantee `UPLOAD_DIR` exists on ephemeral container disks.
+  - Added `client/vercel.json` SPA rewrite rule (`"/(.*)" -> "/index.html"`).
+- **Alternatives Considered**: Requiring `VITE_API_URL` to strictly omit or strictly include `/api` (error-prone across Vercel configs; auto-normalizing both formats prevents 404 deployment misconfigurations).
+- **Impact**: Zero unused dependencies or orphan source files; `npm run build:client` and all 9 server test suites verified after changes.
+
 ---
 
 

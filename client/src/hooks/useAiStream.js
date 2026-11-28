@@ -1,5 +1,5 @@
 import { useState, useRef, useCallback, useEffect } from 'react';
-import { getAuthToken } from '../lib/api.js';
+import { API_BASE_URL, getAuthToken } from '../lib/api.js';
 
 /**
  * Reusable hook for streaming Server-Sent Events (SSE) via fetch ReadableStream.
@@ -34,10 +34,10 @@ export function useAiStream() {
 
       try {
         const token = getAuthToken();
-        const baseURL = import.meta.env.VITE_API_URL || '/api';
+        const cleanPath = url.replace(/^\/+/, '').replace(/^api\//, '');
         const fullUrl = url.startsWith('http')
           ? url
-          : `${baseURL.replace(/\/+$/, '')}/${url.replace(/^\/+/, '')}`;
+          : `${API_BASE_URL.replace(/\/+$/, '')}/${cleanPath}`;
 
         const res = await fetch(fullUrl, {
           method,

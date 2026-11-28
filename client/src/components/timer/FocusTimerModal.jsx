@@ -6,14 +6,12 @@ import {
   RotateCcw,
   SkipForward,
   Timer,
-  CheckCircle2,
   FileText,
   Flame,
 } from 'lucide-react';
 import api, { apiErrorMessage } from '../../lib/api.js';
 import Modal from '../ui/Modal.jsx';
 import Button from '../ui/Button.jsx';
-import Badge from '../ui/Badge.jsx';
 
 const MODES = [
   { key: 'pomodoro', label: 'Focus', minutes: 25 },

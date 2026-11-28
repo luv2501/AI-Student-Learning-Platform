@@ -5,7 +5,7 @@ import api, { apiErrorMessage } from '../../lib/api.js';
 import Card from '../ui/Card.jsx';
 import Button from '../ui/Button.jsx';
 import Alert from '../ui/Alert.jsx';
-import Spinner, { ThinkingState } from '../ui/Spinner.jsx';
+import { ThinkingState } from '../ui/Spinner.jsx';
 
 /**
  * Shared "generate with AI" state for the notes / flashcards / quiz panels.

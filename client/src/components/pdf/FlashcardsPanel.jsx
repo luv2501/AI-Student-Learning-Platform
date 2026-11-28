@@ -8,7 +8,6 @@ import {
   ChevronLeft,
   ChevronRight,
   Clock,
-  Sparkles,
 } from 'lucide-react';
 import api, { apiErrorMessage } from '../../lib/api.js';
 import {

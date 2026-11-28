@@ -2,8 +2,6 @@ import { createContext, useContext, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import api, { AUTH_TOKEN_KEY, migrateAuthToken } from '../lib/api.js';
 
-export { AUTH_TOKEN_KEY };
-
 const AuthContext = createContext(null);
 
 export function AuthProvider({ children }) {

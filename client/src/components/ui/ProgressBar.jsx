@@ -31,39 +31,3 @@ export default function ProgressBar({ value = 0, tone = 'indigo', className = ''
     </div>
   );
 }
-
-/** Circular variant used on the dashboard. */
-export function ProgressRing({ value = 0, size = 88, children }) {
-  const pct = Math.max(0, Math.min(100, Math.round(value)));
-  const stroke = 6;
-  const radius = (size - stroke) / 2;
-  const circumference = 2 * Math.PI * radius;
-
-  return (
-    <div className="relative shrink-0" style={{ width: size, height: size }}>
-      <svg width={size} height={size} className="-rotate-90">
-        <circle
-          cx={size / 2}
-          cy={size / 2}
-          r={radius}
-          fill="none"
-          stroke="var(--border-subtle)"
-          strokeWidth={stroke}
-        />
-        <circle
-          cx={size / 2}
-          cy={size / 2}
-          r={radius}
-          fill="none"
-          stroke="var(--accent)"
-          strokeWidth={stroke}
-          strokeLinecap="round"
-          strokeDasharray={circumference}
-          strokeDashoffset={circumference - (pct / 100) * circumference}
-          style={{ transition: 'stroke-dashoffset 700ms cubic-bezier(0.22, 1, 0.36, 1)' }}
-        />
-      </svg>
-      <div className="absolute inset-0 grid place-items-center text-center font-mono">{children}</div>
-    </div>
-  );
-}

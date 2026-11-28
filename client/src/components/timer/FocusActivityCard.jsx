@@ -1,8 +1,7 @@
 import { useState } from 'react';
-import { Flame, Timer, Sparkles } from 'lucide-react';
+import { Flame, Timer } from 'lucide-react';
 import Card, { CardHeader } from '../ui/Card.jsx';
 import Button from '../ui/Button.jsx';
-import Badge from '../ui/Badge.jsx';
 
 function formatHoursAndMinutes(totalMinutes = 0) {
   const mins = Math.max(0, Math.round(totalMinutes));

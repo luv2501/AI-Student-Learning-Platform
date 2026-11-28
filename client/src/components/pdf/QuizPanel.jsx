@@ -9,8 +9,6 @@ import {
   History,
   Target,
   Sparkles,
-  ArrowRight,
-  Clock,
   X,
 } from 'lucide-react';
 import api, { apiErrorMessage } from '../../lib/api.js';

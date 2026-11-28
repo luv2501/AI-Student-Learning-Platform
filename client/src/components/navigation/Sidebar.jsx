@@ -1,4 +1,3 @@
-import { useState, useEffect } from 'react';
 import { NavLink, useNavigate, useLocation } from 'react-router-dom';
 import {
   LayoutDashboard,
@@ -12,8 +11,6 @@ import {
 import { useAuth } from '../../context/AuthContext.jsx';
 import { Logo } from '../Logo.jsx';
 import ThemeToggle from '../ThemeToggle.jsx';
-
-const SIDEBAR_STORAGE_KEY = 'filesense_sidebar_collapsed';
 
 const navItems = [
   {

@@ -2,9 +2,6 @@ import { useEffect, useState } from 'react';
 import { toast } from 'sonner';
 import {
   Target,
-  CheckCircle2,
-  XCircle,
-  Sparkles,
   X,
 } from 'lucide-react';
 import api, { apiErrorMessage } from '../../lib/api.js';

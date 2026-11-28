@@ -1,9 +1,14 @@
 import axios from 'axios';
 
 export const AUTH_TOKEN_KEY = 'filesense_token';
-export const TOKEN_KEY = AUTH_TOKEN_KEY;
-
 export const LEGACY_TOKEN_KEY = 'studymind_token';
+
+const rawApiUrl = (import.meta.env.VITE_API_URL || '').trim().replace(/\/+$/, '');
+export const API_BASE_URL = rawApiUrl
+  ? rawApiUrl.endsWith('/api')
+    ? rawApiUrl
+    : `${rawApiUrl}/api`
+  : '/api';
 
 /**
  * One-time fallback migration:
@@ -42,7 +47,7 @@ if (typeof window !== 'undefined') {
  * The JWT is read from localStorage before every request.
  */
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || '/api',
+  baseURL: API_BASE_URL,
 });
 
 api.interceptors.request.use((config) => {
