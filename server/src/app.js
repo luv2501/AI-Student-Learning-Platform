@@ -13,6 +13,18 @@ import { notFound, errorHandler } from './middleware/errorHandler.js';
 
 const app = express();
 
+// Trust the first proxy hop (e.g. Render) so express-rate-limit resolves req.ip cleanly.
+app.set('trust proxy', 1);
+
+const allowedOrigins = new Set(
+  [
+    'http://localhost:5173',
+    ...(process.env.CLIENT_URL ? process.env.CLIENT_URL.split(',') : []),
+  ]
+    .map((origin) => origin.trim().replace(/\/+$/, ''))
+    .filter(Boolean)
+);
+
 app.use(
   helmet({
     crossOriginResourcePolicy: { policy: 'cross-origin' },
@@ -20,7 +32,16 @@ app.use(
 );
 app.use(
   cors({
-    origin: process.env.CLIENT_URL || 'http://localhost:5173',
+    origin(requestOrigin, callback) {
+      if (!requestOrigin) return callback(null, true);
+      const normalized = requestOrigin.trim().replace(/\/+$/, '');
+      if (allowedOrigins.has(normalized)) {
+        return callback(null, true);
+      }
+      return callback(null, false);
+    },
+    credentials: true,
+    exposedHeaders: ['Content-Type', 'Cache-Control'],
   })
 );
 app.use(express.json());

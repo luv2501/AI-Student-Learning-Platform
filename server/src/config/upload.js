@@ -13,10 +13,17 @@ export const UPLOAD_DIR = process.env.UPLOAD_DIR
 
 export const MAX_PDF_BYTES = 10 * 1024 * 1024; // 10 MB
 
-fs.mkdirSync(UPLOAD_DIR, { recursive: true });
+export function ensureUploadDir() {
+  fs.mkdirSync(UPLOAD_DIR, { recursive: true });
+}
+
+ensureUploadDir();
 
 const storage = multer.diskStorage({
-  destination: (req, file, cb) => cb(null, UPLOAD_DIR),
+  destination: (req, file, cb) => {
+    ensureUploadDir();
+    cb(null, UPLOAD_DIR);
+  },
   filename: (req, file, cb) => {
     const unique = `${Date.now()}-${Math.round(Math.random() * 1e9)}`;
     cb(null, `${unique}.pdf`);

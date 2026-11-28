@@ -27,16 +27,11 @@ export async function extractPdfText(buffer) {
     const isTruncated = text.length >= MAX_TEXT_CHARS;
 
     const rawPages = Array.isArray(result?.pages) ? result.pages : [];
-    let accumulatedLength = 0;
     const pages = rawPages
-      .map((p, idx) => {
-        const pageText = tidy(p?.text);
-        accumulatedLength += pageText.length;
-        return {
-          pageNumber: Number(p?.num || idx + 1),
-          text: pageText,
-        };
-      })
+      .map((p, idx) => ({
+        pageNumber: Number(p?.num || idx + 1),
+        text: tidy(p?.text),
+      }))
       .filter((p) => p.text.length > 0);
 
     // Fallback if pages array was empty but document text was present
